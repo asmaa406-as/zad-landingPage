@@ -1,70 +1,72 @@
-# Getting Started with Create React App
+# Zad Al-Muslim | Landing Page
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive, Arabic (RTL) landing page for **Zad Al-Muslim**, a free and open-source Islamic Android app. The page introduces the app, shows its features and screenshots, answers common questions, and sends visitors to the Google Play Store.
 
-## Available Scripts
+Built as a freelance project for a client.
 
-In the project directory, you can run:
+**Live site:** https://zad_al_muslim.adnandev.cloud
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Full landing page sections: hero, stats, introduction, features, screenshots, why Zad, mission, privacy, GitHub, FAQ, and download.
+- Light and dark mode. It follows the visitor's device setting and remembers their choice.
+- App screenshots that switch automatically between light and dark versions.
+- Smooth animations using Framer Motion.
+- SEO ready: `robots.txt` and `sitemap.xml` are generated automatically from the site URL.
+- All content (features, FAQ, stats, links, colors) is kept in one data file, so it is easy to update.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- React
+- Tailwind CSS
+- Framer Motion
+- Lucide React and React Icons
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+**Requirements:** Node.js and npm.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+# 1. Install dependencies
+npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# 2. Create a .env file in the project root
+REACT_APP_SITE_URL=https://your-domain.com
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# 3. Run the development server
+npm start
+```
 
-### `npm run eject`
+The app opens at http://localhost:3000.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Scripts
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Command | Description |
+|---|---|
+| `npm start` | Runs the app in development mode |
+| `npm run build` | Creates an optimized production build in `build/` |
+| `npm run seo:generate` | Regenerates `robots.txt` and `sitemap.xml` |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+`seo:generate` runs automatically before `start` and `build`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Environment Variables
 
-## Learn More
+| Variable | Description |
+|---|---|
+| `REACT_APP_SITE_URL` | The official site URL, without a trailing slash. Used for the sitemap, robots file, and social preview tags. |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Project Structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+├── public/            # Images, icons, manifest, SEO files
+├── scripts/           # SEO file generator
+└── src/
+    ├── components/    # Page sections (Hero, Features, FAQ, ...)
+    ├── context/       # Theme (light/dark) provider
+    ├── data/          # Site content, colors, and links
+    └── App.js
+```
 
-### Code Splitting
+## Customizing Content
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Edit `src/data/siteData.js` to change the stats, features, screenshots, FAQ, colors, and links without touching the components.
