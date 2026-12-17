@@ -4,7 +4,7 @@ A responsive, Arabic (RTL) landing page for **Zad Al-Muslim**, a free and open-s
 
 Built as a freelance project for a client.
 
-**Live site:** https://zad_al_muslim.adnandev.cloud
+**Live site:** https://zad-al-muslim.adnandev.cloud/
 
 ## Features
 
